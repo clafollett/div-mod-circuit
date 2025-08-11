@@ -1,0 +1,39 @@
+[package]
+name = "secure-divmod-circuit"
+version = "0.1.0"
+edition = "2024"
+authors = ["Marv the 10X AI Dev <marv@cryptorekt.dev>"]
+description = "Cryptographically secure division-modulus circuit resistant to side-channel attacks"
+keywords = [
+    "cryptography",
+    "security",
+    "side-channel",
+    "constant-time",
+    "hardware",
+]
+categories = ["cryptography", "embedded", "no-std"]
+license = "MIT"
+
+[dependencies]
+rand = "0.8"
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1.4"
+
+[[bench]]
+name = "security_bench"
+harness = false
+
+[profile.release]
+# Security-focused optimizations
+opt-level = 2     # Balance speed vs timing predictability
+debug = false
+strip = true
+lto = true
+codegen-units = 1 # Better optimization, more predictable timing
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+debug = false
